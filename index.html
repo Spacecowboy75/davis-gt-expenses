@@ -234,7 +234,7 @@ function parseReceiptText(text, knownSuppliers) {
     img.onload=()=>{ try{
       const max=2000, k=Math.min(1.6,max/Math.max(img.width,img.height)); const w=Math.round(img.width*k), h=Math.round(img.height*k);
       const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d',{willReadFrequently:true});
-      g.filter='grayscale(1)'; g.drawImage(img,0,0,w,h); g.filter='none';
+      g.drawImage(img,0,0,w,h); { const gp=g.getImageData(0,0,w,h), q=gp.data; for(let i=0;i<q.length;i+=4){ const y=0.299*q[i]+0.587*q[i+1]+0.114*q[i+2]; q[i]=q[i+1]=q[i+2]=y; } g.putImageData(gp,0,0); }
       const small=document.createElement('canvas'); small.width=Math.max(1,Math.round(w/24)); small.height=Math.max(1,Math.round(h/24));
       const sg=small.getContext('2d'); sg.imageSmoothingEnabled=true; sg.drawImage(c,0,0,small.width,small.height);
       const bgc=document.createElement('canvas'); bgc.width=w; bgc.height=h; const bg=bgc.getContext('2d',{willReadFrequently:true}); bg.imageSmoothingEnabled=true; bg.imageSmoothingQuality='high'; bg.drawImage(small,0,0,w,h);
